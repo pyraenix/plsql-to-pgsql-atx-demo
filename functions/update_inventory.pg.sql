@@ -5,8 +5,6 @@ CREATE OR REPLACE PROCEDURE update_inventory(
 LANGUAGE plpgsql
 AS $$
 DECLARE
-    v_product_id NUMERIC;
-    v_quantity NUMERIC;
     v_available NUMERIC;
     item RECORD;
 BEGIN
@@ -32,8 +30,6 @@ BEGIN
         INSERT INTO inventory_log (product_id, change_type, quantity, order_id, created_at)
         VALUES (item.product_id, 'DEDUCT', -item.quantity, p_order_id, NOW());
     END LOOP;
-
-    -- Transaction managed by caller
 
     RAISE NOTICE 'Inventory updated for order: %', p_order_id;
 

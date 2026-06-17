@@ -2,7 +2,7 @@
 CREATE OR REPLACE PROCEDURE process_refund(
     p_order_id NUMERIC,
     p_reason VARCHAR,
-    OUT p_refund_amount NUMERIC
+    INOUT p_refund_amount NUMERIC DEFAULT NULL
 )
 LANGUAGE plpgsql
 AS $$
@@ -47,7 +47,7 @@ BEGIN
     WHERE order_id = p_order_id;
 
     -- Restore inventory
-    FOR item IN (SELECT product_id, quantity FROM order_items WHERE order_id = p_order_id) LOOP
+    FOR item IN SELECT product_id, quantity FROM order_items WHERE order_id = p_order_id LOOP
         UPDATE products
         SET stock_quantity = stock_quantity + item.quantity
         WHERE product_id = item.product_id;
@@ -55,8 +55,6 @@ BEGIN
         INSERT INTO inventory_log (product_id, change_type, quantity, order_id, created_at)
         VALUES (item.product_id, 'RESTORE', item.quantity, p_order_id, NOW());
     END LOOP;
-
-    -- Transaction managed by caller
 
 EXCEPTION
     WHEN NO_DATA_FOUND THEN
