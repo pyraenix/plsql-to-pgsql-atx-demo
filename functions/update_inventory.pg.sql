@@ -8,13 +8,9 @@ DECLARE
     v_product_id NUMERIC;
     v_quantity NUMERIC;
     v_available NUMERIC;
-
-    CURSOR c_order_items FOR
-        SELECT product_id, quantity
-        FROM order_items
-        WHERE order_id = p_order_id;
+    item RECORD;
 BEGIN
-    FOR item IN c_order_items LOOP
+    FOR item IN SELECT product_id, quantity FROM order_items WHERE order_id = p_order_id LOOP
         -- Check available stock
         SELECT stock_quantity INTO v_available
         FROM products

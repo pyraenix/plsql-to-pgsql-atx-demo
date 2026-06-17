@@ -10,14 +10,10 @@ DECLARE
     v_discount NUMERIC := 0;
     v_total NUMERIC;
     v_item_count NUMERIC;
-
-    CURSOR c_items FOR
-        SELECT unit_price, quantity
-        FROM order_items
-        WHERE order_id = p_order_id;
+    rec RECORD;
 BEGIN
     -- Calculate subtotal
-    FOR rec IN c_items LOOP
+    FOR rec IN SELECT unit_price, quantity FROM order_items WHERE order_id = p_order_id LOOP
         v_subtotal := v_subtotal + (rec.unit_price * rec.quantity);
     END LOOP;
 
