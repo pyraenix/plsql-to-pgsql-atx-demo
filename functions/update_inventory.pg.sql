@@ -9,7 +9,7 @@ DECLARE
     v_quantity NUMERIC;
     v_available NUMERIC;
 
-    CURSOR c_order_items IS
+    CURSOR c_order_items FOR
         SELECT product_id, quantity
         FROM order_items
         WHERE order_id = p_order_id;

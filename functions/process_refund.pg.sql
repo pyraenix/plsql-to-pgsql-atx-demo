@@ -11,6 +11,7 @@ DECLARE
     v_order_total NUMERIC;
     v_refund_id NUMERIC;
     v_already_refunded NUMERIC;
+    item RECORD;
 BEGIN
     -- Validate order exists and is eligible for refund
     SELECT status, total_amount INTO v_order_status, v_order_total

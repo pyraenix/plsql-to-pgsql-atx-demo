@@ -11,7 +11,7 @@ DECLARE
     v_total NUMERIC;
     v_item_count NUMERIC;
 
-    CURSOR c_items IS
+    CURSOR c_items FOR
         SELECT unit_price, quantity
         FROM order_items
         WHERE order_id = p_order_id;
